@@ -65,6 +65,7 @@ def main(args):
                 db_ssl=cfg.ssl_enabled,
                 db_name=cfg.database,
             )
+            sys.exit(1)
 
     else:
         log.error("Backend %s not implemented", args.backend)
