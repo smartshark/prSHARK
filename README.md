@@ -1,7 +1,5 @@
 # prSHARK
 
-![CI](https://github.com/smartshark/prSHARK/workflows/CI/badge.svg)
-
 Collect pull request information for smartSHARK.
 
 Currently only Github is supported.
@@ -18,11 +16,23 @@ pip install -r requirements.txt
 python -m unittest
 ```
 
-## Build smartSHARK plugin bundle for serverSHARK
+## Container & SLURM Packaging
+
+### Standalone Container
+`prSHARK` can be built standalone from `Containerfile` (based on `python:3.11-slim-bookworm`):
 ```bash
-cd plugin_packaging
-./build_plugin.sh
+podman build -f Containerfile -t prshark:latest .
 ```
+Pass `--build-arg PYCOSHARK_SPEC="git+https://github.com/<user>/pycoSHARK.git@<ref>"` to override `pycoSHARK` during the build.
+
+### serverSHARK / Apptainer Plugin
+For SLURM execution via `serverSHARK`, build the plugin archive with:
+```bash
+cd plugin_packaging && ./build_plugin.sh
+```
+- `plugin_packaging/install.sh` builds `prshark.sif` from `prSHARK.def` using `/shared/$USER/.apptainer` and `/local/$USER/apptainer_{tmp,cache}`.
+- `plugin_packaging/execute.sh` runs `apptainer exec --no-home` against `prshark.sif` and optionally binds `PYCOSHARK_DEV` for local `pycoSHARK` debugging.
+- `plugin_packaging/info.json` pre-configures SLURM defaults (`queue: "general"`, `cores_per_job: 1`, `time_limit: "16:00:00"`, `mem: "8G"`).
 
 ## Execution for smartSHARK
 
