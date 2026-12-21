@@ -1,5 +1,5 @@
-pycoshark @ git+https://github.com/smartshark/pycoSHARK.git@2.0.1
+pycoshark @ git+https://github.com/smartshark/pycoSHARK.git@2.0.2
 requests==2.25.0
-mongomock==3.21.0
+mongomock==4.3.0
 deepdiff
 pytz
