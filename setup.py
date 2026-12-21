@@ -10,7 +10,7 @@ if not sys.version_info[0] == 3:
 
 setup(
     name="prSHARK",
-    version="1.0.3",
+    version="2.0.0",
     author="Alexander Trautsch",
     author_email="alexander.trautsch@cs.uni-goettingen.de",
     description="Collect data from pull request systems",

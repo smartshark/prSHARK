@@ -34,7 +34,7 @@ cd plugin_packaging && ./build_plugin.sh
 ```
 - `plugin_packaging/install.sh` builds `prshark.sif` from `prSHARK.def` using `/shared/$USER/.apptainer` and `/local/$USER/apptainer_{tmp,cache}`.
 - `plugin_packaging/execute.sh` runs `apptainer exec --no-home` against `prshark.sif` and optionally binds `PYCOSHARK_DEV` for local `pycoSHARK` debugging.
-- `plugin_packaging/info.json` pre-configures SLURM defaults (`queue: "general"`, `cores_per_job: 1`, `time_limit: "06:00:00"`, `mem: "8G"`).
+- `plugin_packaging/info.json` pre-configures SLURM defaults (`queue: "general"`, `cores_per_job: 1`, `time_limit: "16:00:00"`, `mem: "8G"`).
 
 ## Execution for smartSHARK
 
