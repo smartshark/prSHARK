@@ -63,7 +63,7 @@ fi
 if [ -n "$ISSUE_PASSWORD" ] && [ "$ISSUE_PASSWORD" != "None" ]; then
     ARGS+=(--issue-password "$ISSUE_PASSWORD")
 fi
-if [ -n "$SSL_ENABLED" ] && [ "$SSL_ENABLED" != "None" ]; then
+if [ -n "$SSL_ENABLED" ] && [ "$SSL_ENABLED" != "None" ] && [ "$SSL_ENABLED" != "False" ]; then
     ARGS+=(--ssl)
 fi
 
